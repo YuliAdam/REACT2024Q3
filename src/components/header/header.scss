@@ -1,7 +1,8 @@
 .header {
-  &_logo {
+  padding: 1rem;
+  &__logo {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     gap: 0.5rem;
 
     img {
