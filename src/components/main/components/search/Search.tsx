@@ -1,7 +1,7 @@
 import searchIcon from '@assets/search.svg';
 import './search.scss';
 import { useState } from 'react';
-import { UNIT_SYSTEM_VARIANTS, type UnitsSystem } from '@/models/units';
+import { UNIT_SYSTEM_VARIANTS, type UnitsSystem } from '@/models/units.model';
 
 export default function Search() {
   const [unitSystem, setUnitSystem] = useState<UnitsSystem>(UNIT_SYSTEM_VARIANTS.i);

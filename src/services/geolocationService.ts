@@ -1,4 +1,8 @@
-import type { Coordinates, IpWhoResponse, OpenMeteoCoordinatesResponse } from '../models/responses';
+import type {
+  Coordinates,
+  IpWhoResponse,
+  OpenMeteoCoordinatesResponse,
+} from '../models/responses.model';
 
 const defaultIpWhoResponse: Coordinates = {
   latitude: 53.90019,

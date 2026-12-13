@@ -1,9 +1,9 @@
 export type UnitsSystem = 'metric' | 'imperial';
 
 export interface Units {
-  temperature_unit: string;
-  wind_speed_unit: string;
-  precipitation_unit: string;
+  temperature_2m: string;
+  wind_speed_10m: string;
+  precipitation: string;
 }
 
 export const UNIT_SYSTEM_VARIANTS = {
@@ -26,13 +26,13 @@ export const UNIT_SYSTEM_PARAMS = {
 
 export const UNIT_SYSTEM_SIGLES = {
   imperial: {
-    temperature_unit: '°F',
-    wind_speed_unit: 'mp/h',
-    precipitation_unit: 'inch',
+    temperature_2m: '°F',
+    wind_speed_10m: 'mp/h',
+    precipitation: 'inch',
   },
   metric: {
-    temperature_unit: '°C',
-    wind_speed_unit: 'km/h',
-    precipitation_unit: 'mm',
+    temperature_2m: '°C',
+    wind_speed_10m: 'km/h',
+    precipitation: 'mm',
   },
 };

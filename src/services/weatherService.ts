@@ -2,26 +2,31 @@ import type {
   Coordinates,
   OpenMeteoErrorResponse,
   OpenMeteoWeatherResponse,
-  SavedLocation,
-} from '@/models/responses';
-import { UNIT_SYSTEM_PARAMS, type UnitsSystem } from '@/models/units';
+  LocationWeather,
+} from '@/models/responses.model';
+import { UNIT_SYSTEM_PARAMS, type UnitsSystem } from '@/models/units.model';
 
-const weatherDataParams = 'temperature_2m,wind_speed_10m,precipitation,weather_code';
+export const weatherDataParams = [
+  'temperature_2m',
+  'wind_speed_10m',
+  'precipitation',
+  'weather_code',
+];
 
 export async function getCurrentWeather(coordinates: Coordinates, units: UnitsSystem) {
   const unitsParam = UNIT_SYSTEM_PARAMS[units];
   const params = new URLSearchParams({
     latitude: `${coordinates.latitude}`,
     longitude: `${coordinates.longitude}`,
-    current: weatherDataParams,
+    current: weatherDataParams.join(','),
     timezone: coordinates.timezone,
     ...unitsParam,
   });
   const weather = await fetchCurrentWeather(params);
 
   return 'error' in weather
-    ? convertErrorResponseToSavedLocation(weather, coordinates, units)
-    : convertToSavedLocation(weather, coordinates);
+    ? convertErrorResponseToLocationWeather(weather, coordinates, units)
+    : convertToLocationWeather(weather, coordinates);
 }
 
 export async function fetchCurrentWeather(
@@ -32,10 +37,10 @@ export async function fetchCurrentWeather(
   return await response.json();
 }
 
-function convertToSavedLocation(
+function convertToLocationWeather(
   weather: OpenMeteoWeatherResponse,
   city: Coordinates,
-): SavedLocation {
+): LocationWeather {
   return {
     id: city.id,
     name: city.name,
@@ -43,10 +48,10 @@ function convertToSavedLocation(
     longitude: city.longitude,
     units: weather.current_units,
     weather: {
-      weather: {
-        temperature_unit: weather.current.temperature_unit,
-        wind_speed_unit: weather.current.wind_speed_unit,
-        precipitation_unit: weather.current.precipitation_unit,
+      values: {
+        temperature_2m: weather.current.temperature_2m,
+        wind_speed_10m: weather.current.wind_speed_10m,
+        precipitation: weather.current.precipitation,
       },
       code: weather.current.weather_code,
       fetchedAt: weather.current.time,
@@ -55,17 +60,21 @@ function convertToSavedLocation(
   };
 }
 
-function convertErrorResponseToSavedLocation(
+function convertErrorResponseToLocationWeather(
   response: OpenMeteoErrorResponse,
   city: Coordinates,
   units: UnitsSystem,
-): SavedLocation {
+): LocationWeather {
   return {
     id: city.id,
     name: city.name,
     latitude: city.latitude,
     longitude: city.longitude,
-    units: UNIT_SYSTEM_PARAMS[units],
+    units: {
+      temperature_2m: UNIT_SYSTEM_PARAMS[units].temperature_unit,
+      wind_speed_10m: UNIT_SYSTEM_PARAMS[units].wind_speed_unit,
+      precipitation: UNIT_SYSTEM_PARAMS[units].precipitation_unit,
+    },
     status: 'error',
     error: response.reason,
   };

@@ -1,4 +1,4 @@
-import type { Units } from './units';
+import type { Units } from './units.model';
 
 export interface IpWhoResponse {
   success: boolean;
@@ -38,12 +38,12 @@ export interface OpenMeteoWeatherResponse {
 }
 
 export interface Weather {
-  weather: Record<keyof Units, number>;
+  values: Record<keyof Units, number>;
   code: number;
   fetchedAt: string;
 }
 
-export interface SavedLocation {
+export interface LocationWeather {
   id: string;
   name: string;
   latitude: number;
