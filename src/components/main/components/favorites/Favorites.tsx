@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import Star from '@assets/favorites';
+import FavoritesIcon from '@/assets/favorites';
 import './favorites.scss';
+import RightSidebar from './components/rightSidebar/RightSidebar';
 
 export default function Favorites() {
   const [open, setOpen] = useState(false);
@@ -8,8 +9,9 @@ export default function Favorites() {
   return (
     <section className="favorites">
       <button onClick={() => setOpen(!open)} title="Favorites">
-        <Star className={`favorites__star ${open ? 'favorites__star--active' : ''}`} />
+        <FavoritesIcon className={`favorites__icon ${open ? 'favorites__icon--active' : ''}`} />
       </button>
+      <RightSidebar open={open} />
     </section>
   );
 }

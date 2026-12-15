@@ -30,12 +30,15 @@ export async function fetchCurrentCoordinates(): Promise<Coordinates> {
   return jsonData.success ? convertIpWhoResponseToCoordinates(jsonData) : defaultIpWhoResponse;
 }
 
-export async function fetchCoordinatesByCityName(city: string): Promise<Coordinates | null> {
-  const params = {
+export async function fetchCoordinatesByCityName(
+  city: string,
+  signal: AbortSignal,
+): Promise<Coordinates | null> {
+  const params = new URLSearchParams({
     ...cityParams,
     name: city,
-  };
-  const data = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
+  });
+  const data = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`, { signal });
 
   if (!data.ok) {
     return null;

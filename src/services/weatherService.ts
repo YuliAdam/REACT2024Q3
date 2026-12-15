@@ -13,7 +13,11 @@ export const weatherDataParams = [
   'weather_code',
 ];
 
-export async function getCurrentWeather(coordinates: Coordinates, units: UnitsSystem) {
+export async function getWeatherByCoordinates(
+  coordinates: Coordinates,
+  units: UnitsSystem,
+  signal: AbortSignal,
+) {
   const unitsParam = UNIT_SYSTEM_PARAMS[units];
   const params = new URLSearchParams({
     latitude: `${coordinates.latitude}`,
@@ -22,17 +26,18 @@ export async function getCurrentWeather(coordinates: Coordinates, units: UnitsSy
     timezone: coordinates.timezone,
     ...unitsParam,
   });
-  const weather = await fetchCurrentWeather(params);
+  const weather = await fetchWeather(params, signal);
 
   return 'error' in weather
     ? convertErrorResponseToLocationWeather(weather, coordinates, units)
     : convertToLocationWeather(weather, coordinates);
 }
 
-export async function fetchCurrentWeather(
+export async function fetchWeather(
   params: URLSearchParams,
+  signal: AbortSignal,
 ): Promise<OpenMeteoWeatherResponse | OpenMeteoErrorResponse> {
-  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal });
 
   return await response.json();
 }

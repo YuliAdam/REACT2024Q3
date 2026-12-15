@@ -1,14 +1,12 @@
 import './main.scss';
-import Search from './components/search/Search';
 import Favorites from './components/favorites/Favorites';
-import Weather from './components/weather/Weather';
+import MeteoWrapper from './components/meteoWrapper/MeteoWrapper';
 
 export default function Main() {
   return (
     <main className="main">
-      <Search />
       <Favorites />
-      <Weather />
+      <MeteoWrapper />
     </main>
   );
 }
