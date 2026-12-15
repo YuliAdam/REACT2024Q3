@@ -1,0 +1,15 @@
+.footer {
+  &__links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    &__item {
+      display: flex;
+      align-items: center;
+    }
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
